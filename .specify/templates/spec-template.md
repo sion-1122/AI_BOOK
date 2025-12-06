@@ -5,6 +5,14 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
+## Constitution Alignment *(mandatory)*
+
+*   [ ] **Accessible Language**: Is the feature described in a way that is accessible to the target audience?
+*   [ ] **Modular Structure**: Does the feature fit within the defined modular structure of the project?
+*   [ ] **Focused Content**: Is the feature's scope aligned with the project's focus on "Physical AI"?
+*   [ ] **Clear Chapters**: If the feature involves new content, does the spec account for learning objectives and visuals?
+*   [ ] **Consistent Terminology**: Does the feature specification use terminology consistent with the project?
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

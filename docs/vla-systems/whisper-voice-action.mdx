@@ -1,0 +1,32 @@
+# Whisper: Voice-to-Action for Robots
+
+One of the most intuitive ways for humans to interact with robots is through natural language, especially spoken commands. The field of **Vision-Language-Action (VLA)** systems aims to bridge this gap, allowing robots to understand and act upon our words. A key technology enabling this is robust speech-to-text conversion, and a prominent example is **Whisper**.
+
+## What is Whisper?
+
+Whisper is a general-purpose speech recognition model developed by OpenAI. It has been trained on a massive dataset of diverse audio and text, making it highly capable of:
+
+*   **Speech-to-Text Transcription**: Converting spoken language into written text accurately, even with background noise, accents, or technical jargon.
+*   **Multilingual Support**: Transcribing and translating speech in various languages.
+*   **Robustness**: Handling challenging audio conditions that often trip up simpler speech recognition systems.
+
+## Whisper's Role in Voice-to-Action
+
+For a robot to respond to spoken commands (e.g., "Robot, pick up the red cube"), the very first step is to accurately understand what was said. This is where Whisper comes in:
+
+1.  **Audio Input**: The robot's microphone captures the human's spoken command.
+2.  **Whisper Processing**: The audio is fed into the Whisper model.
+3.  **Text Output**: Whisper processes the audio and outputs a precise textual transcription of the command (e.g., "robot pick up the red cube").
+
+This text output then becomes the input for the next stage of the VLA pipeline: understanding the intent behind the words and translating it into robot actions.
+
+## Example Scenario
+
+Imagine a humanoid robot assisting in a home:
+
+*   **Human**: (speaks) "Hey robot, please bring me the book from the table."
+*   **Robot (Whisper)**: (transcribes audio) "hey robot please bring me the book from the table"
+
+This textual command is then passed to a higher-level planning system (which we will discuss in the next section) to determine the specific actions the robot needs to take (e.g., "move to table," "identify book," "grasp book," "move to human," "release book").
+
+Without an accurate and robust speech-to-text model like Whisper, the robot's ability to reliably understand spoken instructions would be severely limited. It forms the crucial "language perception" component of a VLA system, laying the groundwork for intelligent human-robot collaboration.

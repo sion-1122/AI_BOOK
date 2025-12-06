@@ -1,0 +1,26 @@
+# Nav2: Locomotion Planning for Humanoids
+
+For a robot to navigate autonomously, it needs more than just perception and localization; it needs a robust system to plan its movements. This is the role of **Nav2**, the ROS 2 Navigation Stack. Nav2 provides a complete framework for mobile robot navigation, taking information from sensors and maps to generate safe and efficient paths for the robot to follow.
+
+While Nav2 is broadly applicable to various mobile robots, its principles are equally vital for sophisticated locomotion planning in humanoid robots.
+
+## Nav2 Architecture: The Brain's Navigation Center
+
+Nav2 is not a single program but a collection of interconnected ROS 2 nodes that work together. Its modular architecture typically includes:
+
+*   **Global Planner**: Determines a high-level, long-term path from the robot's starting position to its goal. This path usually doesn't consider dynamic obstacles.
+*   **Local Planner (Controller)**: Takes the global path and the robot's current sensor readings to generate short-term, safe, and dynamically feasible trajectories. This is where real-time obstacle avoidance happens.
+*   **Costmaps**: These are grid-based maps that represent the environment, indicating areas that are free, occupied, or unknown, and assigning "costs" to different cells (e.g., higher cost for areas near obstacles). There's usually a global costmap (for global planning) and a local costmap (for local planning).
+*   **Behavior Tree**: A powerful tool that manages the robot's high-level navigation behaviors, allowing it to switch between tasks like "follow path," "avoid obstacle," "recover from failure," etc.
+*   **Localization**: Nav2 relies on external localization modules (like those provided by Isaac ROS or other SLAM solutions) to know the robot's precise position.
+
+## Locomotion Planning for Humanoids with Nav2
+
+For humanoid robots, locomotion planning is particularly complex due to their intricate kinematics (how their joints move) and dynamics (how forces affect their balance). Nav2 helps by providing the overarching framework to:
+
+*   **Path Generation**: Define paths for walking, stepping, or other forms of movement, considering the robot's unique gait and balance constraints.
+*   **Obstacle Avoidance**: Humanoids need to avoid obstacles not just with their base, but also with their limbs and body, especially in cluttered environments. Nav2's costmaps and local planners adapt to this.
+*   **Dynamic Re-planning**: If the environment changes (e.g., a new obstacle appears), Nav2 can quickly re-plan the robot's movement to maintain safety and progress.
+*   **Integration with Whole-Body Control**: While Nav2 plans the high-level path, it often interfaces with lower-level whole-body controllers that translate these plans into specific joint commands for the humanoid.
+
+By understanding Nav2, you gain insight into how autonomous mobile robots, including advanced humanoids, achieve robust and intelligent movement in their environments. It forms a crucial part of the AI-robot brain, translating perception and goal into physical action.

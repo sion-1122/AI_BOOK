@@ -1,0 +1,80 @@
+# Connecting AI with rclpy: Python and ROS 2
+
+Many artificial intelligence (AI) algorithms, especially in areas like machine learning and computer vision, are developed using Python. To use these powerful AI tools within a ROS 2 robotic system, we need a way for our Python code to talk to ROS 2 nodes. This is where `rclpy` comes in.
+
+`rclpy` is the official Python client library for ROS 2. It allows you to write ROS 2 nodes, publishers, subscribers, and service clients/servers entirely in Python, making it very easy to integrate your Python-based AI components into a robot's "nervous system."
+
+## Why `rclpy`?
+
+*   **Ease of Use**: Python's simplicity and rich ecosystem of AI libraries (like TensorFlow, PyTorch, OpenCV) make it a popular choice for AI development. `rclpy` brings this power directly to ROS 2.
+*   **Integration**: It provides the necessary functions to create and manage ROS 2 entities (nodes, topics, services) from within Python programs.
+*   **Rapid Prototyping**: Quickly develop and test AI features on your robot without needing to compile C++ code.
+
+## Basic Structure of an `rclpy` Node
+
+Let's look at the essential parts of a simple `rclpy` node that acts as a "talker" (publisher) and "listener" (subscriber).
+
+```python
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String # For simple text messages
+
+class MinimalPublisher(Node):
+    def __init__(self):
+        super().__init__('minimal_publisher') # Initialize the node with a name
+        self.publisher_ = self.create_publisher(String, 'topic', 10) # Create a publisher
+        timer_period = 0.5  # seconds
+        self.timer = self.create_timer(timer_period, self.timer_callback)
+        self.i = 0
+
+    def timer_callback(self):
+        msg = String()
+        msg.data = f'Hello from Python! {self.i}'
+        self.publisher_.publish(msg)
+        self.get_logger().info(f'Publishing: "{msg.data}"') # Log message
+        self.i += 1
+
+class MinimalSubscriber(Node):
+    def __init__(self):
+        super().__init__('minimal_subscriber') # Initialize the node with a name
+        self.subscription = self.create_subscription(
+            String,
+            'topic',
+            self.listener_callback,
+            10)
+        self.subscription  # prevent unused variable warning
+
+    def listener_callback(self, msg):
+        self.get_logger().info(f'I heard: "{msg.data}"') # Log message
+
+def main(args=None):
+    rclpy.init(args=args) # Initialize rclpy
+
+    minimal_publisher = MinimalPublisher()
+    minimal_subscriber = MinimalSubscriber()
+
+    rclpy.spin(minimal_publisher) # Keep node alive, processing callbacks
+    # You would typically spin one node or use a MultiThreadedExecutor for multiple.
+
+    # Destroy the node explicitly
+    # (optional - otherwise it will be done automatically
+    # when the garbage collector destroys the node object)
+    minimal_publisher.destroy_node()
+    minimal_subscriber.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+In this example:
+
+1.  **`rclpy.init(args=args)`**: Initializes the ROS 2 Python client library. This must be called before using any other `rclpy` functions.
+2.  **`Node` class**: Your Python node inherits from `rclpy.node.Node`. In the `__init__` method, you give your node a name (e.g., `'minimal_publisher'`).
+3.  **`create_publisher()`**: Creates an object that can send messages of a specific type (e.g., `String`) to a named topic (e.g., `'topic'`).
+4.  **`create_subscription()`**: Creates an object that listens for messages of a specific type on a named topic and calls a `callback` function whenever a new message arrives.
+5.  **`rclpy.spin()`**: Keeps your node alive and processes any incoming messages or timer callbacks. Without `spin()`, your node would simply run its `__init__` method and then exit.
+
+By using `rclpy`, Python developers can seamlessly integrate their AI algorithms, sensor processing, or high-level control logic into the ROS 2 framework, leveraging the robust communication infrastructure of the robot's nervous system.
+
+In the next section, we will look at how robots' physical structures are described using URDF.

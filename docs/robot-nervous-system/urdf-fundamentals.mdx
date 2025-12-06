@@ -1,0 +1,68 @@
+# URDF Fundamentals: Describing Humanoid Robots
+
+To build, simulate, or control a robot, especially complex ones like humanoids, we need a way to describe its physical structure. This description includes everything from the shape and size of its parts to how those parts are connected and how they can move. In ROS 2, this is primarily done using the **Unified Robot Description Format (URDF)**.
+
+URDF is an XML (Extensible Markup Language) format that represents a robot model. It's like a blueprint for your robot, detailing its mechanical and kinematic properties.
+
+## Key Components of a URDF File:
+
+A URDF file typically consists of two main types of elements:
+
+1.  **Links**: These represent the rigid (non-moving) parts of your robot. Think of them as the robot's body segments. Each link has properties like:
+    *   **Name**: A unique identifier (e.g., `base_link`, `left_arm`, `head`).
+    *   **Visual**: Describes the appearance of the link, including its shape (e.g., box, cylinder, sphere), size, and color. This is used for visualization in simulation environments like Gazebo.
+    *   **Inertial**: Describes the mass properties of the link, such as its mass, center of mass, and inertia tensor. These are crucial for accurate physics simulation.
+    *   **Collision**: Defines the collision geometry of the link. This might be a simplified shape to reduce computational cost during collision detection.
+
+2.  **Joints**: These describe how two links are connected and how they can move relative to each other. Joints are what allow a robot to articulate (move its limbs, rotate its head, etc.). Each joint has properties like:
+    *   **Name**: A unique identifier (e.g., `neck_joint`, `left_shoulder_joint`).
+    *   **Type**: Defines the type of motion allowed. Common types include:
+        *   `revolute`: Rotation around a single axis (like an elbow or knee).
+        *   `continuous`: A revolute joint with no upper or lower limits (like a wheel that can spin infinitely).
+        *   `prismatic`: Linear movement along a single axis (like a linear actuator).
+        *   `fixed`: No movement allowed between the two links (e.g., a camera rigidly attached to a head link).
+    *   **Parent/Child Links**: Specifies which two links the joint connects. The parent link is typically closer to the robot's base, and the child link is further away.
+    *   **Axis**: The axis around which `revolute` or `continuous` joints rotate, or along which `prismatic` joints translate.
+    *   **Limits**: For `revolute` and `prismatic` joints, defines the upper and lower bounds of their movement.
+
+## Example: A Simple Two-Link Robot
+
+Consider a robot with a base and a single arm segment.
+
+```xml
+<?xml version="1.0"?>
+<robot name="simple_robot">
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.6 0.4 0.2"/></geometry>
+      <material name="blue"><color rgba="0 0 1 1"/></material>
+    </visual>
+  </link>
+
+  <link name="arm_link">
+    <visual>
+      <geometry><cylinder radius="0.05" length="0.5"/></geometry>
+      <material name="red"><color rgba="1 0 0 1"/></material>
+    </visual>
+  </link>
+
+  <joint name="base_to_arm" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_link"/>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57 velocity="1.0" effort="100"/>
+  </joint>
+
+</robot>
+```
+
+In this URDF snippet:
+
+*   We define two `link`s: `base_link` and `arm_link`.
+*   We define one `joint`: `base_to_arm`, which is a `revolute` joint connecting `base_link` (parent) to `arm_link` (child). It allows rotation around the Z-axis (`0 0 1`) with limits.
+
+URDF files are essential for visualizing robots in simulation, performing inverse kinematics (calculating joint angles needed to reach a certain position), and ensuring accurate physical behavior in virtual environments. Understanding URDF is a critical step in working with any articulated robot.
+
+Next, we will ensure the visual assets for URDF are prepared and all content meets the accessibility standards.

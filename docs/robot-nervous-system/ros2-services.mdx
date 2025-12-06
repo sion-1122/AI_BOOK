@@ -1,0 +1,37 @@
+# ROS 2 Services: Request and Response
+
+While **topics** are excellent for continuous, one-way data streaming, sometimes you need a direct, request-response interaction between nodes. This is where **services** come in.
+
+Think of a service like asking a question and getting an answer. One node (the **client**) sends a request to another node (the **server**), and the server processes that request and sends back a single response. This is a synchronous communication mechanism, meaning the client typically waits for the response before continuing its own operations.
+
+## Key Characteristics of ROS 2 Services:
+
+*   **Synchronous**: The client sends a request and usually blocks (waits) until it receives a response from the server.
+*   **One-to-one**: A single client typically makes a request to a single server. While multiple clients can use the same service, each request is handled individually by the server.
+*   **Request/Response**: Services are defined by a pair of messages: a request message sent by the client and a response message sent back by the server.
+*   **Decoupled**: Similar to topics, clients and servers don't need to know about each other's internal workings, only the service name and its request/response types.
+
+## How Services Work: An Analogy
+
+Imagine you want to know the current time. You might ask a clock (a node providing a service) "What time is it?" (the request). The clock then tells you the time (the response). You wait for the clock's answer before you can, for example, decide if you're late.
+
+## Example: Robot Actions
+
+In our robot example, topics are great for continuous data like camera feeds or sensor readings. But what if we want the robot to perform a specific action, like "move to a charging station" or "open gripper"? This is where services are ideal.
+
+*   A "Mission Planner Node" (client) might send a request to a "Navigation Node" (server) with the destination coordinates.
+*   The "Navigation Node" processes the request, plans a path, moves the robot, and then sends back a response indicating "Mission Complete" or "Failed to reach destination".
+
+Another example could be a "Gripper Control Node" offering a service `/gripper/open` or `/gripper/close`. A client node could send a request to open the gripper, and the gripper node would execute the action and send a confirmation response.
+
+## Services vs. Topics
+
+| Feature      | Topics                                  | Services                                     |
+| :----------- | :-------------------------------------- | :------------------------------------------- |
+| Communication | Asynchronous, one-way, streaming        | Synchronous, request-response, one-time call |
+| Participants | Many publishers, many subscribers       | One client, one server                       |
+| Use Case     | Continuous data streams (sensors, video) | Specific actions, queries, one-off commands  |
+
+Understanding when to use topics versus services is key to designing effective ROS 2 robotic applications. Both mechanisms are essential tools in the ROS 2 communication toolbox.
+
+In the next section, we will ensure that all content for these chapters uses accessible language and clearly defined learning objectives.

@@ -1,0 +1,26 @@
+# Isaac ROS: Accelerated VSLAM and Navigation
+
+Once a robot has a realistic simulation environment (like Isaac Sim) and can sense its surroundings (through simulated sensors), it needs to understand *where* it is and *how to move*. This is where **Isaac ROS** comes in.
+
+Isaac ROS is a collection of hardware-accelerated ROS 2 packages developed by NVIDIA. It provides optimized building blocks for critical robot AI perception and navigation functions, designed to run efficiently on NVIDIA GPUs. It's essentially a toolkit to give your robot's AI brain a boost, especially for tasks that are computationally intensive.
+
+## Visual SLAM (VSLAM) with Isaac ROS
+
+One of the core capabilities accelerated by Isaac ROS is **Visual SLAM (Simultaneous Localization and Mapping)**.
+
+*   **SLAM**: This is a fundamental problem in robotics where a robot needs to build a map of an unknown environment while simultaneously keeping track of its own location within that map.
+*   **VSLAM**: Specifically uses visual input (from cameras) to perform SLAM. This is particularly challenging because it involves processing large amounts of image data in real-time.
+
+Isaac ROS provides optimized components for VSLAM that leverage the parallel processing power of NVIDIA GPUs. This allows robots to build maps and localize themselves much faster and more accurately than with CPU-only solutions, which is essential for real-time operation in dynamic environments. For humanoid robots, accurate VSLAM enables them to understand their position in a room and perceive obstacles and objects around them using their "eyes" (cameras).
+
+## Navigation with Isaac ROS
+
+Beyond VSLAM, Isaac ROS also contributes to a robot's overall navigation capabilities. It offers acceleration for various navigation-related tasks, including:
+
+*   **Perception**: Fast processing of sensor data (like point clouds from LiDAR or depth images from depth cameras) to identify obstacles and free space.
+*   **Localization**: More robust and faster determination of the robot's precise position within a map.
+*   **Path Planning**: Accelerating the computation of safe and efficient paths from one point to another.
+
+By integrating Isaac ROS components into a robot's software stack, developers can unlock high-performance AI perception and navigation features. This allows humanoid robots to not only see and understand their surroundings but also to navigate through them intelligently and safely.
+
+In the next section, we will delve into Nav2, a complete navigation framework that can utilize these accelerated components for advanced locomotion planning.

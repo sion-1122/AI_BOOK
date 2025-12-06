@@ -1,0 +1,24 @@
+# Introduction to ROS 2 Nodes
+
+In the world of ROS 2, a **node** is like a single program or executable that performs a specific task. Think of it as a worker in a factory, each with its own job. For example, one node might be responsible for reading data from a robot's camera, another for controlling its motors, and yet another for deciding where the robot should move next.
+
+Nodes are designed to be modular. This means they are self-contained and can be developed, tested, and run independently. This modularity makes it easier to build complex robotic systems, as you can combine many small, specialized nodes to achieve a larger goal.
+
+## Key Characteristics of ROS 2 Nodes:
+
+*   **Modular**: Each node typically focuses on doing one thing well.
+*   **Executable**: Nodes are compiled programs that you can run.
+*   **Communicative**: Nodes interact with each other to share information and coordinate actions. This communication happens through mechanisms like topics, services, and actions, which we will explore in upcoming sections.
+*   **Language Agnostic**: You can write nodes in various programming languages, including Python (using `rclpy`) and C++ (using `rclcpp`).
+
+## Example: A Simple Robot
+
+Imagine a simple robot that needs to move forward and avoid obstacles. You might have the following nodes:
+
+1.  **Camera Node**: Reads images from the robot's camera.
+2.  **Obstacle Detector Node**: Processes the camera images to identify obstacles.
+3.  **Motor Control Node**: Sends commands to the robot's wheels to make it move.
+
+Each of these is a separate node, working together to make the robot function. The camera node doesn't need to know how the motors are controlled, and the motor control node doesn't need to know how obstacles are detected. They simply communicate the necessary information to each other.
+
+In the next section, we will look at how these nodes communicate using **topics**.

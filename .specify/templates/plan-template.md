@@ -31,7 +31,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+*   [ ] **Accessible Language**: Does the plan account for writing content at a 5th-6th grade reading level?
+*   [ ] **Modular Structure**: Is the work broken down into modules and chapters as defined?
+*   [ ] **Focused Content**: Does the plan ensure all content is practical and directly related to "Physical AI"?
+*   [ ] **Clear Chapters**: Does the plan include creating learning objectives and visuals for each chapter?
+*   [ ] **Consistent Terminology**: Is there a plan for maintaining consistent terminology?
 
 ## Project Structure
 

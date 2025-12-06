@@ -1,0 +1,34 @@
+# ROS 2 Topics and Communication
+
+Now that we understand what a **node** is, let's explore how nodes talk to each other. The primary way nodes exchange data in ROS 2 is through **topics**.
+
+Think of a topic like a specialized communication channel or a broadcast station. A node that wants to share information "publishes" messages to a specific topic. Any other node interested in that information can "subscribe" to the same topic and receive those messages.
+
+## Key Characteristics of ROS 2 Topics:
+
+*   **Asynchronous**: Communication happens in a "fire and forget" manner. A publisher sends messages without waiting for a confirmation that a subscriber received them.
+*   **Many-to-many**: Multiple nodes can publish to the same topic, and multiple nodes can subscribe to the same topic.
+*   **Decoupled**: Publishers and subscribers don't need to know about each other directly. They only need to agree on the topic name and the type of message being sent.
+*   **Message Types**: Every topic has a defined message type (e.g., `sensor_msgs/msg/Image` for camera images, `geometry_msgs/msg/Twist` for robot velocities). This ensures that the data being sent and received is structured and understood by all participating nodes.
+
+## How Topics Work: A Simple Analogy
+
+Imagine a weather station (a node) that constantly measures temperature and publishes it to a topic called `/temperature_readings`.
+
+*   A display unit (another node) can subscribe to `/temperature_readings` to show the current temperature to users.
+*   A heating system (yet another node) could also subscribe to `/temperature_readings` to decide when to turn on or off.
+
+The weather station doesn't care who is listening; it just publishes the temperature. The display unit and heating system just listen for the temperature; they don't need to know where it comes from.
+
+## Example: Robot Navigation
+
+In our example robot that avoids obstacles:
+
+*   The "Camera Node" might **publish** `sensor_msgs/msg/Image` messages to a topic named `/camera/image_raw`.
+*   The "Obstacle Detector Node" would then **subscribe** to `/camera/image_raw` to get the latest camera feeds.
+*   The "Obstacle Detector Node" could then **publish** `geometry_msgs/msg/Point` messages (representing obstacle locations) to a topic named `/obstacles`.
+*   The "Motor Control Node" could **subscribe** to `/obstacles` to adjust the robot's path.
+
+This system allows for flexible and robust data flow, enabling complex robotic behaviors to be built from independent, communicating components.
+
+In the next section, we will explore another crucial communication method: **services**.

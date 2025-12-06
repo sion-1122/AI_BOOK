@@ -5,6 +5,17 @@ description: "Task list template for feature implementation"
 
 # Tasks: [FEATURE NAME]
 
+## Constitution Compliance
+
+*   [ ] **Accessible Language**: Do the tasks account for the effort required to simplify complex topics?
+*   [ ] **Modular Structure**: Are the tasks organized in a way that supports the modular structure of the book?
+*   [ ' ] **Focused Content**: Do the tasks align with the project's goal of creating practical, focused content?
+*   [ ] **Clear Chapters**: Are there tasks for creating learning objectives, visuals, and explanations for each chapter?
+*   [ ] **Consistent Terminology**: Is there a task for ensuring consistent terminology?
+
+---
+
+
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 

@@ -1,55 +1,49 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 -> 1.0.0
+- Added sections:
+  - Principle I: Accessible Language
+  - Principle II: Modular Structure
+  - Principle III: Focused and Practical Content
+  - Principle IV: Consistent and Clear Chapters
+  - Principle V: Consistent Terminology
+  - Development Workflow
+  - Quality Assurance
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/spec-template.md
+  - ✅ .specify/templates/tasks-template.md
+-->
+
+# Physical AI & Humanoid Robotics Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Accessible Language
+All content MUST be written at a 5th-6th grade English reading level. Complex topics MUST be simplified into easy-to-understand terms to ensure the material is accessible to beginners and those with non-technical backgrounds.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Modular Structure
+The book MUST be divided into modules, with each module broken down into multiple chapters or sections. Each module is designed to be a self-contained unit of learning and SHOULD be between 4,000 to 6,000 words.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Focused and Practical Content
+Content MUST remain focused on the practical application of AI in humanoid robotics. Theoretical discussions should be minimal and directly relevant to the "Physical AI" theme. The goal is to bridge the gap between AI concepts and their physical embodiment.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Consistent and Clear Chapters
+Each chapter MUST begin with clear learning objectives. It MUST include diagrams or visuals to aid understanding and a concise explanation of how the chapter's topic fits into the overall humanoid pipeline.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Consistent Terminology
+Consistent terminology MUST be used throughout the book. A glossary of terms MAY be included to ensure clarity and consistency across all modules.
 
-### [PRINCIPLE_6_NAME]
+## Development Workflow
 
+The development process will follow a structured approach. First, a detailed outline for each module and chapter will be created. This will be followed by the drafting of the content, ensuring adherence to the writing rules. Finally, the content will be reviewed for technical accuracy, clarity, and consistency.
 
-[PRINCIPLE__DESCRIPTION]
+## Quality Assurance
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All content must be reviewed to ensure it meets the quality rules defined in this constitution. This includes verifying that each chapter has clear learning objectives, includes visuals, and explains the topic's relevance to the humanoid pipeline.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the single source of truth for the project's standards and practices. Any changes to this constitution MUST be documented, reviewed, and approved by the project owner.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-05 | **Last Amended**: 2025-12-05
